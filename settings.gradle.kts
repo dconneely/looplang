@@ -1,1 +1,1 @@
-rootProject.name = "play-looplang"
+rootProject.name = "looplang"

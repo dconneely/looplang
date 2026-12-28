@@ -1,4 +1,4 @@
-# `play-looplang`
+# `looplang`
 
 This is an implementation of a toy language based on the
 [LOOP programming language](https://en.wikipedia.org/wiki/LOOP_%28programming_language%29) which
