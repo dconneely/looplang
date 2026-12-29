@@ -14,6 +14,31 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # The .pre-commit-config.yaml hooks, so a change made without prek installed (Dependabot's
+  # included) is held to them too.
+  hooks:
+    name: "Hooks"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # From PyPI, since the repository allows only GitHub-owned and verified-creator actions.
+      # Dependabot doesn't update this version.
+      - name: "Install prek"
+        run: pipx install prek==0.5.10
+
+      # gitleaks and check-pii read only the staged changes, which are empty here. The build
+      # job checks formatting, and actionlint isn't installed here. All four run on commit.
+      - name: "Hooks"
+        env:
+          SKIP: gitleaks,check-pii,spotless-check,actionlint
+        run: prek run --all-files --show-diff-on-failure
+
   build:
     name: "Gradle"
     runs-on: ${{ matrix.os }}

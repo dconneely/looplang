@@ -15,7 +15,7 @@ updates:
     cooldown:
       default-days: 7
 
-  # CI doesn't run the hooks, so run `prek run --all-files` on the branch before merging
+  # CI runs the hooks except those its SKIP list names, so check those by hand before merging
   - package-ecosystem: "pre-commit"
     directory: "/"
     schedule:
