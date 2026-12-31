@@ -58,7 +58,7 @@ repos:
         id: check-pii
         args:
           - --skip-line
-          - 'LICENSE:^Copyright \(c\) [0-9,-]+ [A-Z][a-z]+ [A-Z][a-z]+\.$'
+          - 'LICENCE:^Copyright \(c\) [0-9,-]+ [A-Z][a-z]+ [A-Z][a-z]+\.$'
           - --skip-line
           - '\.github/CODEOWNERS:^\*[[:blank:]]+@[a-z]+$'
       - <<: *check-pii
