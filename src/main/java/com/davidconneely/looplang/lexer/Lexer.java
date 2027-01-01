@@ -3,7 +3,7 @@ package com.davidconneely.looplang.lexer;
 import com.davidconneely.looplang.token.Token;
 import java.util.Iterator;
 
-/** A lexical analyzer that produces a stream of tokens from a source. */
+/** A lexical analyser that produces a stream of tokens from a source. */
 public interface Lexer extends Iterator<Token>, AutoCloseable {
   /**
    * Check if there are more tokens available (other than EOF).
